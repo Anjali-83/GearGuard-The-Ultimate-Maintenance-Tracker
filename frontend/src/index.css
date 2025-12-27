@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --primary: 221 83% 53%;
+        --primary-foreground: 210 40% 98%;
+        --background: 240 10% 3.9%;
+        --foreground: 0 0% 98%;
+        --card: 240 10% 3.9%;
+        --card-foreground: 0 0% 98%;
+        --border: 240 3.7% 15.9%;
+        --input: 240 3.7% 15.9%;
+        --ring: 240 4.9% 83.9%;
+    }
+
+    html {
+        @apply bg-surface-dark;
+    }
+
+    body {
+        @apply bg-surface-dark text-zinc-100 antialiased selection:bg-primary/30;
+        font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-display tracking-tight font-bold;
+    }
+}
+
+@layer utilities {
+    .grid-background {
+        background-image: 
+            linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        background-size: 40px 40px;
+    }
+
+    .dot-grid {
+        background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+        background-size: 24px 24px;
+    }
+
+    .text-gradient-primary {
+        @apply bg-clip-text text-transparent bg-gradient-to-br from-white via-zinc-200 to-primary-light;
+    }
+
+    .glass-panel {
+        @apply bg-zinc-900/40 border border-zinc-800/50 backdrop-blur-xl;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+
+    .noise {
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        opacity: 0.03;
+    }
+
+    .perspective-1000 {
+        perspective: 1000px;
+    }
+
+    .hairline-border {
+        @apply border border-zinc-800/50;
+    }
+
+    .vertical-text {
+        writing-mode: vertical-rl;
+    }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
+}
+
+.animate-spin-slow {
+    animation: spin 12s linear infinite;
+}
+
+.section-number {
+    @apply font-mono text-[10px] font-black tracking-[0.6em] text-primary uppercase italic;
+}
+
+/* Elite Scanline Effect */
+.scanline::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        transparent 50%,
+        rgba(37, 99, 235, 0.02) 50%
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+}
+
+@keyframes beam {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(100%);
+    }
+}
+
+.animate-beam {
+    animation: beam 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
